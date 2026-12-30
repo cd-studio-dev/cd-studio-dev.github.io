@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX MOTORS | L'excellence automobile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+    </script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">APEX<span>MOTORS</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </nav>
+    </header>
+
+    <!-- ACCUEIL -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <span class="subtitle">PRESTIGE • PERFORMANCE • EXCLUSIVITÉ</span>
+
+            <h1>L'EXCELLENCE<br> SANS COMPROMIS.</h1>
+
+            <p>Découvrez une sélection exceptionnelle
+                des automobiles les plus prestigieuses.</p>
+
+            <a href="#collection" class="btn">
+                Explorer la collection
+            </a>
+        </div>
+    </section>
+
+    <!-- STATISTIQUES -->
+    <section class="stats">
+        <div>
+            <h2>12</h2>
+            <p>Véhicules d'exception</p>
+        </div>
+
+        <div>
+            <h2>6</h2>
+            <p>Marques prestigieuses</p>
+        </div>
+
+        <div>
+            <h2>100%</h2>
+            <p>Passion automobile</p>
+        </div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section class="collection" id="collection">
+
+        <div class="section-title">
+            <span>NOTRE SÉLECTION</span>
+            <h2>Des voitures d'exception</h2>
+            <p>Découvrez notre collection exclusive.</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter active" data-brand="all">
+                Toutes
+            </button>
+            <button class="filter" data-brand="Ferrari">
+                Ferrari
+            </button>
+            <button class="filter" data-brand="Lamborghini">
+                Lamborghini
+            </button>
+            <button class="filter" data-brand="Porsche">
+                Porsche
+            </button>
+            <button class="filter" data-brand="McLaren">
+                McLaren
+            </button>
+            <button class="filter" data-brand="Bugatti">
+                Bugatti
+            </button>
+            <button class="filter" data-brand="Rolls-Royce">
+                Rolls-Royce
+            </button>
+        </div>
+
+        <div class="sort-container">
+            <select id="sortPrice">
+                <option value="default">Trier par prix</option>
+                <option value="asc">Prix croissant</option>
+                <option value="desc">Prix décroissant</option>
+            </select>
+        </div>
+
+        <div class="car-grid" id="carGrid"></div>
+
+    </section>
+
+    <!-- À PROPOS -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <span>L'UNIVERS APEX</span>
+
+            <h2>Bien plus qu'une automobile.</h2>
+
+            <p>
+                APEX MOTORS représente la passion,
+                l'élégance et l'excellence automobile.
+                Chaque véhicule de notre collection
+                incarne un savoir-faire exceptionnel.
+            </p>
+
+            <a href="#contact" class="btn">
+                Nous contacter
+            </a>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+        <div class="section-title">
+            <span>CONTACT PRIVILÉGIÉ</span>
+            <h2>Parlons de votre prochaine automobile.</h2>
+        </div>
+
+        <form id="contactForm">
+
+            <input type="text"
+                   placeholder="Votre nom" required>
+
+            <input type="email"
+                   placeholder="Votre adresse email" required>
+
+            <textarea placeholder="Votre message"
+                      required></textarea>
+
+            <button type="submit" class="btn">
+                Envoyer le message
+            </button>
+
+        </form>
+
+        <p>Site de démonstration — aucune vente réelle.</p>
+
+    </section>
+
+    <!-- FICHE VÉHICULE -->
+    <div class="modal" id="carModal">
+        <div class="modal-content">
+            <button id="closeModal" class="close-modal">
+                &times;
+            </button>
+
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <h2>APEX MOTORS</h2>
+        <p>Prestige. Performance. Perfection.</p>
+        <p>© 2026 APEX MOTORS</p>
+        <p>Designed & Developed by Chakib Difi</p>
+    <div class="credits">
+    <h4>Crédits 3D</h4>
+    <p>Lamborghini Revuelto — ALIEEEN</p>
+    <p>Source : Sketchfab — Licence CC BY</p>
+    <a href="https://creativecommons.org/licenses/by/4.0/"
+       target="_blank">
+        Licence Creative Commons
+    </a>
+</div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

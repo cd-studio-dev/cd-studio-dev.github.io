@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ÉLITE. | Premium Sneakers</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- BARRE D'ANNONCE -->
+    <div class="announcement">
+        LIVRAISON OFFERTE À PARTIR DE 100 €
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#" class="logo">
+    ÉLITE.
+    <span class="logo-signature">
+        L'excellence à chaque pas.
+    </span>
+</a>
+
+        <nav class="nav-links">
+            <a href="#accueil">Accueil</a>
+            <a href="#collection">Collection</a>
+            <a href="#apropos">Notre univers</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="cart-button" id="cartButton">
+                PANIER (<span id="cartCount">0</span>)
+            </button>
+        </div>
+
+    </header>
+
+    <!-- HERO -->
+    <main>
+
+        <section class="hero" id="accueil">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">COLLECTION EXCLUSIVE</span>
+
+                <h1>
+                    L'élégance<br>
+                    à chaque <span>pas.</span>
+                </h1>
+
+                <p>
+                    Découvrez une sélection de sneakers
+                    pensée pour ceux qui aiment se démarquer.
+                </p>
+
+                <a href="#collection" class="main-button">
+                    DÉCOUVRIR LA COLLECTION →
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+    <img
+        src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=1000"
+        alt="Basket blanche premium"
+    >
+</div>
+
+            <div class="hero-number">01 / 04</div>
+
+        </section>
+
+        <!-- COLLECTION -->
+        <section class="collection" id="collection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">SÉLECTION DU MOMENT</span>
+                    <h2>Nos incontournables.</h2>
+                </div>
+
+                <p>Le style commence par le choix.</p>
+            </div>
+
+<div class="shop-filters">
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Rechercher une paire..."
+    >
+
+    <select id="categoryFilter">
+        <option value="all">Toutes les catégories</option>
+        <option value="Sneakers">Sneakers</option>
+        <option value="Lifestyle">Lifestyle</option>
+        <option value="Streetwear">Streetwear</option>
+        <option value="Premium">Premium</option>
+        <option value="Sport">Sport</option>
+    </select>
+
+    <select id="priceFilter">
+        <option value="all">Tous les prix</option>
+        <option value="under100">Moins de 100 €</option>
+        <option value="100to130">100 à 130 €</option>
+        <option value="over130">Plus de 130 €</option>
+    </select>
+
+    <label>
+        <input type="checkbox" id="newFilter">
+        Nouveautés uniquement
+    </label>
+
+</div>
+
+<div id="productList"></div>
+                <!-- Les produits seront ajoutés en JavaScript -->
+
+
+        </section>
+
+        <!-- UNIVERS -->
+        <section class="about" id="apropos">
+
+            <span class="eyebrow">L'UNIVERS ÉLITE.</span>
+
+            <h2>
+                Plus qu'une sneaker.<br>
+                Une signature.
+            </h2>
+
+            <p>
+                Nous sélectionnons des modèles qui associent
+                caractère, confort et esthétique.
+                Chaque détail compte.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- PANIER -->
+    <div class="cart-overlay" id="cartOverlay">
+
+        <div class="cart-panel">
+
+            <button class="close-cart" id="closeCart">
+                ✕
+            </button>
+
+            <h2>Mon panier</h2>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-total">
+                Total : <span id="cartTotal">0,00 €</span>
+            </div>
+
+            <button class="checkout-button" id="checkoutButton">
+                PASSER COMMANDE
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+<footer>
+    <a href="#" class="logo">ÉLITE.</a>
+
+    <p>© 2026 ÉLITE. All rights reserved.</p>
+
+    <p class="creator-signature">
+        Created by Chakib Difi
+    </p>
+</footer>
+
+
+<!-- FENÊTRE DÉTAIL DU PRODUIT -->
+<div id="productModal" class="product-modal">
+
+    <div class="product-modal-content">
+
+        <button id="closeProductModal" class="close-product">
+            ×
+        </button>
+
+        <div class="product-modal-image">
+            <img id="detailImage" src="" alt="Photo du produit">
+        </div>
+
+        <div class="product-modal-info">
+
+            <p class="eyebrow">COLLECTION ÉLITE.</p>
+
+            <h2 id="detailName"></h2>
+
+            <p id="detailCategory"></p>
+
+            <h3 id="detailPrice"></h3>
+
+            <p class="detail-description">
+                Découvrez une paire au design élégant,
+                pensée pour associer style et confort au quotidien.
+            </p>
+
+            <label for="detailSize">Choisir une pointure :</label>
+
+            <select id="detailSize">
+                <option value="">Choisir</option>
+                <option>39</option>
+                <option>40</option>
+                <option>41</option>
+                <option>42</option>
+                <option>43</option>
+                <option>44</option>
+                <option>45</option>
+            </select>
+
+            <button id="detailAddButton" class="add-button">
+                AJOUTER AU PANIER
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+ <script src="js/script.js"></script>
+</body>
+</html>
