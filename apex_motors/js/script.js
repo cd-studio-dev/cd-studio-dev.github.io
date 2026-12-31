@@ -239,8 +239,8 @@ function showDetails(id) {
     if (!car) return;
 
     const model = car.image
-        .replace("images/", "models/")
-        .replace(".jpg", ".glb");
+    .replace("images/", "models_optimises/")
+    .replace(/\.(jpg|jpeg|webp|png)$/i, ".glb");
 
     modalDetails.innerHTML = `
 
@@ -287,7 +287,8 @@ function showDetails(id) {
     `;
 
     const viewer = modalDetails.querySelector("model-viewer");
-
+    setupColorConfigurator(viewer);
+    setupFullscreen(viewer);
     viewer.addEventListener("error", () => {
         viewer.outerHTML = `
             <img src="${car.image}" alt="${car.name}">
@@ -370,3 +371,307 @@ contactForm.addEventListener("submit", event => {
 // LANCEMENT DU CATALOGUE
 
 displayCars();
+
+// ====================================
+// CONFIGURATEUR DE COULEURS 3D
+// ====================================
+
+function setupColorConfigurator(viewer) {
+
+    const panel = document.createElement("div");
+
+    panel.className = "color-configurator";
+
+    panel.innerHTML = `
+        <h3>PERSONNALISEZ VOTRE VÉHICULE</h3>
+
+        <div class="color-options"></div>
+
+        <p class="color-status">
+            Cliquez sur la carrosserie pour la sélectionner.
+        </p>
+
+        <br>
+
+        <button class="details-btn reset-color">
+            Couleur d'origine
+        </button>
+    `;
+
+    viewer.after(panel);
+
+    const colors = [
+        { name: "Rouge", value: "#cc0000" },
+        { name: "Noir", value: "#111111" },
+        { name: "Blanc", value: "#ffffff" },
+        { name: "Bleu", value: "#1649bf" },
+        { name: "Argent", value: "#a9a9a9" },
+        { name: "Vert", value: "#145c38" },
+        { name: "Doré", value: "#c9a96e" },
+        { name: "Orange", value: "#ff6600" }
+    ];
+
+    const options = panel.querySelector(".color-options");
+    const status = panel.querySelector(".color-status");
+
+    let selectedMaterial = null;
+    let startPoint = null;
+
+    const originalColors = new Map();
+
+    // Sélection de la carrosserie
+
+    viewer.addEventListener("pointerdown", event => {
+        startPoint = {
+            x: event.clientX,
+            y: event.clientY
+        };
+    });
+
+    viewer.addEventListener("pointerup", event => {
+
+        if (!viewer.model || !startPoint) return;
+
+        const distance = Math.hypot(
+            event.clientX - startPoint.x,
+            event.clientY - startPoint.y
+        );
+
+        startPoint = null;
+
+        if (distance > 6) return;
+
+        selectedMaterial = viewer.materialFromPoint(
+            event.clientX,
+            event.clientY
+        );
+
+        if (selectedMaterial) {
+
+            viewer.autoRotate = false;
+
+            status.textContent =
+                "Matériau sélectionné. Choisissez une couleur.";
+        }
+    });
+
+    // Création des boutons de couleur
+
+    colors.forEach(color => {
+
+        const button = document.createElement("button");
+
+        button.className = "color-btn";
+        button.style.background = color.value;
+        button.title = color.name;
+
+        button.setAttribute("aria-label", color.name);
+
+        button.addEventListener("click", () => {
+
+            if (!selectedMaterial) {
+                status.textContent =
+                    "Cliquez d'abord sur la carrosserie.";
+                return;
+            }
+
+            const material =
+                selectedMaterial.pbrMetallicRoughness;
+
+            if (!originalColors.has(material)) {
+                originalColors.set(
+                    material,
+                    [...material.baseColorFactor]
+                );
+            }
+
+            material.setBaseColorFactor(color.value);
+
+            options.querySelectorAll(".color-btn")
+                .forEach(btn =>
+                    btn.classList.remove("active")
+                );
+
+            button.classList.add("active");
+
+            status.textContent =
+                "Couleur appliquée : " + color.name;
+        });
+
+        options.appendChild(button);
+    });
+
+    // Restaurer la couleur d'origine
+
+    panel.querySelector(".reset-color")
+        .addEventListener("click", () => {
+
+            originalColors.forEach((color, material) => {
+                material.setBaseColorFactor(color);
+            });
+
+            options.querySelectorAll(".color-btn")
+                .forEach(btn =>
+                    btn.classList.remove("active")
+                );
+
+            status.textContent =
+                "Couleurs d'origine restaurées.";
+        });
+
+    viewer.addEventListener("error", () => {
+        panel.hidden = true;
+    });
+}// SHOWROOM PLEIN ÉCRAN
+
+function setupFullscreen(viewer) {
+
+    modal.classList.remove("showroom-fullscreen");
+
+    const button = document.createElement("button");
+
+    button.className = "fullscreen-btn";
+    button.textContent = "⛶ Plein écran";
+    button.setAttribute("aria-pressed", "false");
+
+    viewer.before(button);
+
+    button.addEventListener("click", () => {
+
+        const expanded = modal.classList.toggle(
+            "showroom-fullscreen"
+        );
+
+        button.textContent = expanded
+            ? "⛶ Quitter le plein écran"
+            : "⛶ Plein écran";
+
+        button.setAttribute("aria-pressed", String(expanded));
+
+    });
+
+    viewer.addEventListener("error", () => {
+        button.hidden = true;
+        modal.classList.remove("showroom-fullscreen");
+    });
+}
+// ====================================
+// COMPARATEUR AUTOMOBILE
+// ====================================
+
+const compareCar1 = document.getElementById("compareCar1");
+const compareCar2 = document.getElementById("compareCar2");
+
+const comparisonResult =
+    document.getElementById("comparisonResult");
+
+// AJOUT DES 12 VOITURES AUX LISTES
+
+cars.forEach(car => {
+
+    const option = `
+        <option value="${car.id}">
+            ${car.brand} ${car.name}
+        </option>
+    `;
+
+    compareCar1.innerHTML += option;
+    compareCar2.innerHTML += option;
+
+});
+
+// VOITURES SELECTIONNEES PAR DEFAUT
+
+compareCar1.value = "1";
+compareCar2.value = "3";
+
+// AFFICHAGE DU COMPARATEUR
+
+function compareVehicles() {
+
+    const car1 = cars.find(
+        car => car.id === Number(compareCar1.value)
+    );
+
+    const car2 = cars.find(
+        car => car.id === Number(compareCar2.value)
+    );
+
+    if (!car1 || !car2) return;
+
+    comparisonResult.innerHTML = `
+
+        <div class="comparison-cars">
+
+            <article class="compare-card">
+
+                <img src="${car1.image}"
+                     alt="${car1.brand} ${car1.name}">
+
+                <h3>${car1.brand} ${car1.name}</h3>
+
+            </article>
+
+            <article class="compare-card">
+
+                <img src="${car2.image}"
+                     alt="${car2.brand} ${car2.name}">
+
+                <h3>${car2.brand} ${car2.name}</h3>
+
+            </article>
+
+        </div>
+
+        <table class="comparison-table">
+
+            <thead>
+                <tr>
+                    <th>Caractéristiques</th>
+                    <th>${car1.name}</th>
+                    <th>${car2.name}</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Prix</td>
+                    <td>${formatPrice(car1.price)}</td>
+                    <td>${formatPrice(car2.price)}</td>
+                </tr>
+
+                <tr>
+                    <td>Puissance</td>
+                    <td>${car1.power} ch</td>
+                    <td>${car2.power} ch</td>
+                </tr>
+
+                <tr>
+                    <td>Motorisation</td>
+                    <td>${car1.engine}</td>
+                    <td>${car2.engine}</td>
+                </tr>
+
+                <tr>
+                    <td>Année</td>
+                    <td>${car1.year}</td>
+                    <td>${car2.year}</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+    `;
+}
+
+// ACTUALISATION AUTOMATIQUE
+
+compareCar1.addEventListener("change", compareVehicles);
+compareCar2.addEventListener("change", compareVehicles);
+
+// LANCEMENT
+
+compareVehicles();
+
+

@@ -658,4 +658,240 @@ model-viewer {
 .credits a {
     color: #c9a96e;
     text-decoration: none;
+}/* CONFIGURATEUR DE COULEURS 3D */
+
+.color-configurator {
+    padding: 20px;
+    margin: 20px 0;
+    background: #101010;
+    border: 1px solid #333;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.color-configurator h3 {
+    color: #c9a96e;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.color-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.color-btn {
+    width: 35px;
+    height: 35px;
+    border: 2px solid #777;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.color-btn:hover,
+.color-btn.active {
+    transform: scale(1.15);
+    border-color: #c9a96e;
+}
+
+.color-configurator p {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #aaa;
+}/* SHOWROOM PLEIN ÉCRAN */
+
+.fullscreen-btn {
+    background: transparent;
+    color: #c9a96e;
+    border: 1px solid #c9a96e;
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.fullscreen-btn:hover {
+    background: #c9a96e;
+    color: black;
+}
+
+.modal.showroom-fullscreen {
+    padding: 0;
+}
+
+.modal.showroom-fullscreen .modal-content {
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+}
+
+.modal.showroom-fullscreen model-viewer {
+    height: 65vh;
+}
+
+@media (max-width: 768px) {
+    .modal.showroom-fullscreen model-viewer {
+        height: 50vh;
+    }
+}
+/* COMPARATEUR AUTOMOBILE */
+
+.comparison {
+    padding: 100px 6%;
+    background: #0c0c0c;
+    border-top: 1px solid #252525;
+}
+
+.comparison-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+}
+
+.comparison-selects label {
+    display: block;
+    color: #c9a96e;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.comparison-selects select {
+    width: 100%;
+    padding: 18px;
+    background: #151515;
+    color: white;
+    border: 1px solid #c9a96e;
+    cursor: pointer;
+    outline: none;
+}
+
+.comparison-result {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.comparison-cars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.compare-card {
+    background: #151515;
+    border: 1px solid #333;
+    text-align: center;
+    overflow: hidden;
+}
+
+.compare-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.compare-card h3 {
+    padding: 20px 10px;
+    color: #c9a96e;
+    font-size: 22px;
+}
+
+.comparison-table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.comparison-table td,
+.comparison-table th {
+    padding: 20px 10px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+    overflow-wrap: anywhere;
+}
+
+.comparison-table th {
+    color: #c9a96e;
+    background: #151515;
+}
+
+.comparison-table td {
+    color: #eeeeee;
+    font-size: 14px;
+}
+
+.comparison-note {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 768px) {
+
+    .comparison {
+        padding: 60px 5%;
+    }
+
+    .comparison-selects,
+    .comparison-cars {
+        gap: 12px;
+    }
+
+    .compare-card img {
+        height: 140px;
+    }
+
+    .compare-card h3 {
+        font-size: 14px;
+    }
+
+    .comparison-table td,
+    .comparison-table th {
+        font-size: 11px;
+        padding: 15px 5px;
+    }
+}/* CREDITS DES MODELES 3D */
+
+.credits-3d {
+    max-width: 1000px;
+    margin: 30px auto 0;
+    padding: 25px;
+    border-top: 1px solid #252525;
+    color: #888;
+    font-size: 12px;
+}
+
+.credits-3d summary {
+    color: #c9a96e;
+    letter-spacing: 2px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.credits-3d ul {
+    list-style: none;
+    padding: 25px 0;
+    line-height: 2.5;
+}
+
+.credits-3d a {
+    color: #c9a96e;
+    text-decoration: none;
+}
+
+.credits-3d a:hover {
+    text-decoration: underline;
 }
